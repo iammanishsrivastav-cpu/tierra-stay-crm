@@ -1,0 +1,25 @@
+TIERRA STAY | CLOUD ACQUISITION CRM — SETUP
+
+This is a deployable prototype, not a running hosted service. It requires a company-owned Supabase project and an HTTPS web host. The included database.sql is intended for a new project only.
+
+1. Create a Supabase project at https://supabase.com/dashboard. Choose an appropriate data region and enable MFA for the project administrator. Keep the project owner account under company control.
+2. Open SQL Editor > New query, paste the contents of database.sql, and run it once. This creates three tables, access policies and the transactional save function.
+3. In Authentication settings disable public signup. In Authentication > Users, create confirmed email/password users for management and the BD team. Use unique passwords; distribute them securely and arrange secure password resets.
+4. Assign membership using SQL Editor, substituting actual emails. Run one statement per employee:
+   insert into public.tierra_members (user_id,role)
+   select id,'admin' from auth.users where email='your-admin@example.com';
+   insert into public.tierra_members (user_id,role)
+   select id,'executive' from auth.users where email='your-executive@example.com';
+   Verify the inserts created rows. To revoke a user's access set active=false for that user_id. The admin role in the application permits deletion, not direct user management; the project administrator manages access through the Supabase dashboard/SQL Editor.
+5. Copy the project URL and the publishable key (sb_publishable_...). Never use the secret key or service_role key in the HTML, browser, or chat. You can optionally set CONFIG.url and CONFIG.key in index.html to prefill the two connection fields for employees. Only public configuration is saved locally; business records remain in the cloud, and users sign in again after reloading the page.
+6. Deploy index.html on a company-controlled static HTTPS web host. For example, use your existing website hosting under a private CRM subdomain. The login screen itself may be public; the database enforces membership. Internet access is required, including access to the Supabase JS CDN. Use your own vetted pinned SDK build for production.
+7. Test with a non-sensitive dummy property using two separate browser profiles. Sign in as executive 1, create a property. Sign in as executive 2 and verify that Refresh data shows the same property. Edit the same record in both accounts and verify the second stale save is rejected. Verify executives cannot delete, admins can delete, and a non-member cannot access records. Verify activity updates, exports, and access revocation. Do not enter actual owner data until these checks pass.
+
+Access model: all active team members can read, export and edit all records. Only admins can delete. Record creator and last updater are recorded by user ID; the audit table logs create/update/delete events (not old/new values). Data is refreshed on sign-in, after a successful save, or manually with Refresh data. No push sync, offline mode, or automated approval workflow in this version. Form validation and financial calculations are client-side; the database enforces membership, revisions and linked property integrity, but not every business-field constraint. The previous local edition's data is not automatically imported. Preserve its JSON backup; plan a controlled migration separately. Photos/documents are links only, not file uploads. Exports can contain private owner data; define your policy for employee exports before rollout.
+
+Plan backups, access controls, monitoring and retention with your IT provider. Verify backup/restore availability for your Supabase plan. This build has been syntax checked and is intended for staging/testing, not yet validated against a live Supabase project. Review security and privacy before production.
+
+References:
+https://supabase.com/docs/guides/getting-started/api-keys
+https://supabase.com/docs/guides/auth/users
+https://supabase.com/docs/guides/security/production-checklist

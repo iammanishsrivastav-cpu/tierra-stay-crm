@@ -1,0 +1,14 @@
+# Tierra Stay CRM — mandatory project instructions
+
+The business owner has approved the existing acquisition workflow and visual design. Preserve them. This is a migration and hardening project, not a redesign. Read README.md, BUSINESS_BASELINE.md, index.html, database.sql, SETUP.txt and the reference files first. The original cloud index.html and SQL are the executable baseline; the original local HTML and blank workbook are supporting references, not deployable sources. If they conflict, report the difference and request approval before changing business behavior.
+
+## Non-negotiable constraints
+- Preserve all nine entry forms, fields, dropdowns, field groups, mandatory/optional rules, property IDs and relationships; dashboard, search, records, editing, exports and follow-up workflows; current score weights, thresholds and overrides; commercial formulas, INR basis and deal models.
+- Preserve existing visual identity (forest green, cream, muted gold, serif headings, sidebar, form grouping, responsive layout). No design, workflow, labels, scoring or permissions changes without explicit business-owner approval. Keep original reference artifacts unchanged; use visual comparison at desktop and mobile sizes.
+- Target stack approved: React + TypeScript + Tailwind CSS, Supabase PostgreSQL/Auth/Storage, GitHub, Vercel. Migrate incrementally; do not replace backend or add paid services without approval. Keep database.sql unchanged as baseline; future changes use numbered, non-destructive migrations with rollback/recovery plan. Do not apply SQL to live projects automatically.
+- All active members currently read/edit/export all records; only admins delete. Retain behavior until owner approves a different policy. Keep server-enforced membership, RLS, revision checking, linked property checks and audit events. Never expose secret/service_role keys or passwords. Publishable keys are public but not authorization. Use dummy data and a separate staging project for tests. Do not read or export real owner data in testing.
+- Do not silently fix a discrepancy in business logic. Identify it, provide tests and ask owner whether to change behavior. Security bugs must be reported and proposed fixes reviewed before launch.
+- Keep changes small and reviewable; work on a branch, run tests, show screenshots where possible, and explain changes and any unresolved limitations in plain English. No production deploy, destructive migration, public repository or new paid resource without explicit approval.
+
+## First task
+Inventory the exact current functionality and testable baseline; report a migration plan and risks before changing application code. Establish tests for forms, scoring, financial calculations, RLS and concurrency; then request approval for incremental React migration. Do not assume any live database exists or has been tested.
